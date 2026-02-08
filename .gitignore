@@ -1,0 +1,6 @@
+id_ed25519_deploy
+id_ed25519_deploy.pub
+.terraform/
+*.tfstate
+terraform.tfvars
+key.json
