@@ -4,3 +4,7 @@ id_ed25519_deploy.pub
 *.tfstate
 terraform.tfvars
 key.json
+.terraform/
+*.tfstate
+terraform.tfvars
+key.json
