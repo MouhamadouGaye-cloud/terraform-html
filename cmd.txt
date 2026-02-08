@@ -1,0 +1,23 @@
+🔹 Étape suivante : créer un service account
+gcloud iam service-accounts create terraform-sa \
+    --description="Service account pour Terraform" \
+    --display-name="terraform-sa"
+
+
+🔹 Donner les permissions au service accountgcloud projects add-iam-policy-binding money-transfert-d5698 \
+    --member="serviceAccount:terraform-sa@money-transfert-d5698.iam.gserviceaccount.com" \
+    --role="roles/editor"
+
+🔹 Étape 1 : vérifier la configuration actuelle
+gcloud config get-value project
+
+
+#copie la contenu du 1 pour créer un autre 2
+mv terraform.tfvars.tf terraform.tfvars
+
+
+
+
+
+🔹 Étape suivante : mettre ton HTML en ligne
+gsutil cp index.html gs://terraform-html-demo-html-site
