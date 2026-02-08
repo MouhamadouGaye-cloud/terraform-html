@@ -8,3 +8,7 @@ key.json
 *.tfstate
 terraform.tfvars
 key.json
+.terraform/
+*.tfstate
+terraform.tfvars
+key.json
