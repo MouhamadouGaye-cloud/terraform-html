@@ -11,3 +11,4 @@ id_ed25519*
 key.json
 
 # Misc
+./terraform
