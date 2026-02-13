@@ -1,3 +1,71 @@
+For starting to create a gcp project 
+you have at fisrt to 
+✅ Step 1 — Create a GCP Project
+my-html-app
+
+✅ Step 2 — Install Tools, if you do not have terraform 
+download it and the CLI
+https://developer.hashicorp.com/terraform/downloads
+
+download gcloud CLI
+https://cloud.google.com/sdk/docs/install
+after installing, you can get connect by running this:
+cmd: gcloud auth login
+cmd: gcloud config set project YOUR_PROJECT_ID
+
+✅ Step 3 — Create Service Account (for Terraform)
+cmd: gcloud iam service-accounts create terraform-sa
+
+# Grant permissions:
+cmd:
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+--member="serviceAccount:terraform-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+--role="roles/editor"
+
+# Create key:
+cmd:
+gcloud iam service-accounts keys create key.json \
+--iam-account terraform-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com
+// you ll get : key.json
+
+
+✅ Step 4 — Terraform Files
+main.tf
+provider "google" {
+  credentials = file("key.json")
+  project     = var.project_id
+  region      = "us-central1"
+}
+
+resource "google_storage_bucket" "website" {
+  name     = "${var.project_id}-html-site"
+  location = "US"
+
+  website {
+    main_page_suffix = "index.html"
+    not_found_page   = "404.html"
+  }
+
+  uniform_bucket_level_access = true
+}
+
+resource "google_storage_bucket_iam_binding" "public" {
+  bucket = google_storage_bucket.website.name
+  role   = "roles/storage.objectViewer"
+
+  members = [
+    "allUsers",
+  ]
+}
+
+
+
+
+
+
+
+
+
 🔹 Étape suivante : créer un service account
 gcloud iam service-accounts create terraform-sa \
     --description="Service account pour Terraform" \
@@ -21,3 +89,18 @@ mv terraform.tfvars.tf terraform.tfvars
 
 🔹 Étape suivante : mettre ton HTML en ligne
 gsutil cp index.html gs://terraform-html-demo-html-site
+
+
+
+terraform init
+terraform plan
+terraform apply
+
+
+git config --global user.name
+git config --global user.email
+
+VotreNom
+kobeameth@gmail.com
+
+34.49.152.179

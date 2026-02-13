@@ -1,14 +1,13 @@
-id_ed25519_deploy
-id_ed25519_deploy.pub
-.terraform/
+# Terraform
 *.tfstate
+*.tfstate.backup
 terraform.tfvars
+
+# SSH keys
+id_ed25519*
+*.pub
+
+# Credentials
 key.json
-.terraform/
-*.tfstate
-terraform.tfvars
-key.json
-.terraform/
-*.tfstate
-terraform.tfvars
-key.json
+
+# Misc
